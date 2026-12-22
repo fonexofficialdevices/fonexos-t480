@@ -104,29 +104,6 @@ RUN gnome-extensions enable blur-my-shell@aunetx
 RUN dnf5 -y install gnome-shell-extension-dash-to-dock
 
 #### SYSTEM HARDENING!!!!!!
-
-# ---------------------------------------------------------------------
-# 1. hardened_malloc — install while still upstream-identified, since
-#    it may pull from a COPR depending on which build you use
-# ---------------------------------------------------------------------
-RUN dnf5 install -y dnf5-plugins
-RUN dnf5 copr enable -y secureblue/hardened_malloc fedora-43-x86_64
-RUN dnf5 install -y hardened_malloc
- 
-# Preload system-wide (skip this line if you'd rather make it opt-in
-# per-app via an env var — system-wide preload can break some
-# proprietary Flatpaks that assume glibc malloc behavior)
-
-# LD_PRELOAD=/usr/lib64/libhardened_malloc.so /usr/bin/firefox-nightly
- 
-# ---------------------------------------------------------------------
-# 2. USBGuard
-# ---------------------------------------------------------------------
-COPY usbguard-setup.sh /tmp/usbguard-setup.sh
-RUN dnf5 install -y usbguard && \
-    chmod +x /tmp/usbguard-setup.sh && \
-    /tmp/usbguard-setup.sh && \
-    rm /tmp/usbguard-setup.sh
  
 # ---------------------------------------------------------------------
 # 4. Kernel args (bootc kargs.d) — see caveat inside the file about

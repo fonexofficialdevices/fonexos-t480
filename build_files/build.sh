@@ -9,7 +9,7 @@ cp -avf "/ctx/system_files"/. /
 ### Install packages
 
 # Remove default apps that are not needed
-dnf remove firefox gnome-backgrounds gnome-maps gnome-weather gnome-logs desktop-backgrounds-gnome f44-backgrounds f44-backgrounds-* -y
+dnf remove firefox gnome-backgrounds gnome-maps gnome-weather gnome-logs desktop-backgrounds-gnome f45-backgrounds f45-backgrounds-* -y
 
 # Replace default weather app with Mousam (Doesn't work)
 # dnf5 install flatpak -y
